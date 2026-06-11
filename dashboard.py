@@ -382,20 +382,31 @@ def main() -> None:
     missing = _missing_secrets()
     if missing:
         st.error("Azure OpenAI credentials are not configured.")
+        st.markdown(f"**Missing keys:** `{', '.join(missing)}`")
         st.markdown(
             """
-            **Local:** copy `.env.example` → `.env` and fill in your keys.
-
-            **Streamlit Cloud:** open **App settings → Secrets** and paste:
+            #### Streamlit Cloud (you are likely here)
+            1. Open your app at [share.streamlit.io](https://share.streamlit.io)
+            2. **Manage app** → **Settings** → **Secrets**
+            3. Paste your secrets in TOML format (use **flat keys**, no section headers):
 
             ```toml
-            AZURE_OPENAI_ENDPOINT = "https://your-resource.openai.azure.com/"
-            AZURE_OPENAI_API_KEY = "your-key"
+            AZURE_OPENAI_ENDPOINT = "https://aegis-ravi.openai.azure.com/"
+            AZURE_OPENAI_API_KEY = "your-key-here"
             AZURE_OPENAI_DEPLOYMENT = "Phi-4-mini-instruct"
             AZURE_OPENAI_API_VERSION = "2024-12-01-preview"
             ```
 
-            See `.streamlit/secrets.toml.example` in the repo.
+            4. Click **Save** → **Reboot app** (required after changing secrets)
+
+            **Tip:** On your machine run `python scripts/print_streamlit_secrets.py` to print
+            a ready-to-paste block from your local `.env`.
+
+            #### Local development
+            Copy `.env.example` → `.env`, fill in keys, then run:
+            `streamlit run streamlit_app.py`
+
+            > `.env` is gitignored and is **not** uploaded to Streamlit Cloud — secrets must be set in the Cloud UI.
             """
         )
         st.stop()
