@@ -5,6 +5,7 @@ import streamlit as st
 
 from app.aegis import AegisSecurity
 from app.models import RequestStatus, SecurityEvent, ThreatLevel
+from app.settings import get_setting
 
 st.set_page_config(
     page_title="Aegis — AI Agent Security",
@@ -366,8 +367,39 @@ def submit_message(user_input: str) -> None:
     )
 
 
+def _missing_secrets() -> list[str]:
+    required = [
+        "AZURE_OPENAI_ENDPOINT",
+        "AZURE_OPENAI_API_KEY",
+        "AZURE_OPENAI_DEPLOYMENT",
+    ]
+    return [key for key in required if not get_setting(key)]
+
+
 def main() -> None:
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+    missing = _missing_secrets()
+    if missing:
+        st.error("Azure OpenAI credentials are not configured.")
+        st.markdown(
+            """
+            **Local:** copy `.env.example` → `.env` and fill in your keys.
+
+            **Streamlit Cloud:** open **App settings → Secrets** and paste:
+
+            ```toml
+            AZURE_OPENAI_ENDPOINT = "https://your-resource.openai.azure.com/"
+            AZURE_OPENAI_API_KEY = "your-key"
+            AZURE_OPENAI_DEPLOYMENT = "Phi-4-mini-instruct"
+            AZURE_OPENAI_API_VERSION = "2024-12-01-preview"
+            ```
+
+            See `.streamlit/secrets.toml.example` in the repo.
+            """
+        )
+        st.stop()
+
     init_state()
 
     with st.sidebar:

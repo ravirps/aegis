@@ -55,7 +55,7 @@ cp .env.example .env              # fill in your Azure credentials
 ### Run the Dashboard
 
 ```bash
-streamlit run dashboard.py
+streamlit run streamlit_app.py
 ```
 
 ### Run CLI Demo
@@ -80,6 +80,7 @@ python scripts/smoke_test.py
 
 ```
 aegis/
+├── streamlit_app.py          # Streamlit Cloud entry point
 ├── dashboard.py              # Streamlit demo UI
 ├── app/
 │   ├── aegis.py              # Core security orchestrator
@@ -98,8 +99,9 @@ aegis/
 
 1. Push this repo to **public** GitHub
 2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app**
-3. Repository: `ravirps/aegis`, branch: `main`, main file: `dashboard.py`
-4. Add secrets (Settings → Secrets):
+3. Repository: `ravirps/aegis`, branch: `main`, **main file: `streamlit_app.py`**
+4. Python version: **3.11** (set automatically via `.python-version`)
+5. Add secrets (**App settings → Secrets**). Copy from `.streamlit/secrets.toml.example`:
 
 ```toml
 AZURE_OPENAI_ENDPOINT = "https://your-resource.openai.azure.com/"
@@ -108,7 +110,9 @@ AZURE_OPENAI_DEPLOYMENT = "Phi-4-mini-instruct"
 AZURE_OPENAI_API_VERSION = "2024-12-01-preview"
 ```
 
-5. Deploy — app will be live at `https://<name>.streamlit.app`
+6. Click **Deploy** — app will be live at `https://<name>.streamlit.app`
+
+> If redeploying an existing app, change **Main file path** from `dashboard.py` to `streamlit_app.py`.
 
 ## Demo Scenarios
 

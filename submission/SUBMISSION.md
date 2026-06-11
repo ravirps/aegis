@@ -22,7 +22,7 @@
 ## How to Deploy Live URL
 
 1. Push repo to GitHub (public)
-2. [share.streamlit.io](https://share.streamlit.io) → New app → `dashboard.py`
+2. [share.streamlit.io](https://share.streamlit.io) → New app → **`streamlit_app.py`**
 3. Add Azure secrets in Streamlit Settings
 4. Copy the `.streamlit.app` URL into submission
 
@@ -44,7 +44,7 @@ python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # add your keys
 python scripts/smoke_test.py
-streamlit run dashboard.py
+streamlit run streamlit_app.py
 ```
 
 ## Rules Reminder

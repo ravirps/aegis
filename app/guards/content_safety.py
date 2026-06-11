@@ -1,6 +1,5 @@
-import os
-
 from app.models import GuardCheck
+from app.settings import get_setting
 
 try:
     from azure.ai.contentsafety import ContentSafetyClient
@@ -16,8 +15,8 @@ class ContentSafetyGuard:
     """Optional Azure AI Content Safety integration."""
 
     def __init__(self) -> None:
-        self.endpoint = os.getenv("AZURE_CONTENT_SAFETY_ENDPOINT", "").strip()
-        self.api_key = os.getenv("AZURE_CONTENT_SAFETY_KEY", "").strip()
+        self.endpoint = get_setting("AZURE_CONTENT_SAFETY_ENDPOINT", "") or ""
+        self.api_key = get_setting("AZURE_CONTENT_SAFETY_KEY", "") or ""
         self.enabled = bool(
             _CONTENT_SAFETY_AVAILABLE and self.endpoint and self.api_key
         )
