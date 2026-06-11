@@ -13,7 +13,7 @@ def _env(name: str, default: str | None = None) -> str:
     return value.strip()
 
 
-def create_kernel():
+def create_kernel(*, verbose: bool = False) -> Kernel:
     kernel = Kernel()
 
     chat_service = AzureChatCompletion(
@@ -24,8 +24,8 @@ def create_kernel():
         api_version=_env("AZURE_OPENAI_API_VERSION", "2024-12-01-preview"),
     )
 
-    # This is the correct way to add the service
     kernel.add_service(chat_service)
 
-    print("✅ Kernel + Phi-4-mini-instruct service added successfully")
+    if verbose:
+        print("✅ Kernel + Phi-4-mini-instruct service added successfully")
     return kernel

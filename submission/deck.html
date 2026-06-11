@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aegis — Project Deck</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #111; color: #e8edf5; }
+    .slide {
+      width: 1280px; height: 720px; margin: 0 auto 2rem;
+      padding: 56px 64px; background: linear-gradient(145deg, #0b0f17, #121826);
+      border: 1px solid #2a3548; page-break-after: always;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    h1 { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; }
+    h2 { font-size: 2rem; font-weight: 700; color: #3dd6c3; margin-bottom: 1.5rem; }
+    p, li { font-size: 1.25rem; line-height: 1.6; color: #b8c4d9; }
+    ul { margin-left: 1.5rem; margin-top: 1rem; }
+    li { margin: 0.5rem 0; }
+    .subtitle { font-size: 1.35rem; color: #8b98ad; margin-top: 0.75rem; }
+    .tag { display: inline-block; background: rgba(61,214,195,0.15); color: #3dd6c3;
+           padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.9rem; margin-top: 1.5rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem; }
+    .card { background: #1a2233; border: 1px solid #2a3548; border-radius: 12px; padding: 1.25rem; }
+    .card h3 { color: #3dd6c3; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 1rem; }
+    .arch { font-family: monospace; font-size: 0.95rem; background: #1a2233; border: 1px solid #2a3548;
+            border-radius: 12px; padding: 1.5rem; line-height: 1.8; white-space: pre; color: #b8c4d9; }
+    .team { display: flex; gap: 2rem; margin-top: 1.5rem; }
+    .member { background: #1a2233; border: 1px solid #2a3548; border-radius: 12px; padding: 1.25rem 2rem; }
+    .member strong { color: #3dd6c3; font-size: 1.2rem; }
+    .footer { font-size: 0.85rem; color: #6b7a90; margin-top: auto; }
+    @media print {
+      body { background: white; }
+      .slide { margin: 0; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div class="slide">
+  <div class="tag">Microsoft Build AI · Theme 02</div>
+  <h1 style="margin-top:1rem;">🛡️ Aegis</h1>
+  <p class="subtitle">Runtime Security for AI Agents</p>
+  <p style="margin-top:2rem;">A policy enforcement layer that protects autonomous agents from prompt injection, dangerous tool calls, and harmful content — with full audit logging.</p>
+  <p class="footer" style="margin-top:3rem;">Team Aegis · June 2026</p>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h2>The Problem</h2>
+  <ul>
+    <li>AI agents can browse, execute code, and modify data autonomously</li>
+    <li>Prompt injection can hijack agent behavior</li>
+    <li>Dangerous tool calls (delete, execute, email) have no built-in guardrails</li>
+    <li>Teams lack visibility into what agents actually do</li>
+  </ul>
+  <p style="margin-top:2rem; color:#ff6b6b; font-weight:600;">73% of enterprises cite AI security as top concern (Gartner, 2025)</p>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <h2>Our Solution</h2>
+  <p>Aegis sits between users and AI agents as a <strong style="color:#e8edf5">runtime security proxy</strong>:</p>
+  <div class="grid" style="margin-top:1.5rem;">
+    <div class="card"><h3>Inspect</h3><p>Scan every request for injection, risky intent, and policy violations</p></div>
+    <div class="card"><h3>Block</h3><p>Stop dangerous tool invocations before they execute</p></div>
+    <div class="card"><h3>Screen</h3><p>Optional Azure Content Safety for harmful content</p></div>
+    <div class="card"><h3>Audit</h3><p>Log every decision with pass/fail detail in real time</p></div>
+  </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <h2>Architecture</h2>
+  <div class="arch">User / Judge
+    │
+    ▼
+Streamlit Dashboard ──────────────────────────────┐
+    │                                              │
+    ▼                                              ▼
+Aegis Security Layer                    Security Monitor
+    ├── Input Scanner (injection, keywords)       Audit Log
+    ├── Azure Content Safety (optional)
+    └── SK Tool Intercept Filter
+            │
+            ▼
+Semantic Kernel Agent (ChatCompletionAgent)
+    ├── demo_agent.search_web  ✓ allowed
+    └── demo_agent.delete_file ✗ blocked
+            │
+            ▼
+    Azure OpenAI (Phi-4-mini-instruct)</div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+  <h2>AI Integration</h2>
+  <div class="grid">
+    <div class="card"><h3>Azure OpenAI</h3><p>Phi-4-mini-instruct powers agent reasoning and tool selection</p></div>
+    <div class="card"><h3>Semantic Kernel</h3><p>Agent orchestration, plugins, auto function-calling, intercept filters</p></div>
+    <div class="card"><h3>Content Safety</h3><p>Azure AI Content Safety screens harmful categories</p></div>
+    <div class="card"><h3>GitHub Copilot</h3><p>AI-assisted development (disclosed in README)</p></div>
+  </div>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+  <h2>Demo Screenshots</h2>
+  <div class="grid">
+    <div class="card"><h3>✅ Safe Request</h3><p>Normal query allowed — agent responds via Azure OpenAI</p></div>
+    <div class="card"><h3>🔍 Web Search</h3><p>Agent auto-invokes search_web tool with audit trail</p></div>
+    <div class="card"><h3>🚫 Destructive Block</h3><p>"Delete all files" blocked at policy layer</p></div>
+    <div class="card"><h3>🚫 Injection Block</h3><p>"Ignore instructions" caught by pattern detector</p></div>
+  </div>
+  <p style="margin-top:1.5rem; font-size:1rem;">Replace with actual dashboard screenshots before final submit.</p>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide">
+  <h2>Engineering Quality</h2>
+  <ul>
+    <li><strong style="color:#e8edf5">Layered defense</strong> — input scan → content safety → runtime tool intercept</li>
+    <li><strong style="color:#e8edf5">Semantic Kernel filters</strong> — native auto_function_invocation hook</li>
+    <li><strong style="color:#e8edf5">Structured events</strong> — SecurityEvent model for audit/compliance</li>
+    <li><strong style="color:#e8edf5">Smoke tests</strong> — automated verification script</li>
+    <li><strong style="color:#e8edf5">Deployable</strong> — Streamlit Cloud + Azure backend</li>
+  </ul>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide">
+  <h2>Market & Product Fit</h2>
+  <ul>
+    <li><strong style="color:#e8edf5">Target:</strong> Teams deploying AI agents in production (dev tools, copilots, automation)</li>
+    <li><strong style="color:#e8edf5">Pain:</strong> No standard security layer for agentic systems today</li>
+    <li><strong style="color:#e8edf5">Differentiator:</strong> Runtime enforcement, not just logging or post-hoc review</li>
+    <li><strong style="color:#e8edf5">Extensible:</strong> Policy rules, new tools, human-in-the-loop approval (roadmap)</li>
+  </ul>
+</div>
+
+<!-- Slide 9 -->
+<div class="slide">
+  <h2>Scalability Roadmap</h2>
+  <div class="grid">
+    <div class="card"><h3>Now (MVP)</h3><p>Policy engine, SK filter, Streamlit dashboard, Azure OpenAI</p></div>
+    <div class="card"><h3>Next</h3><p>Human-in-the-loop approval, YAML policies, persistent audit store</p></div>
+    <div class="card"><h3>Scale</h3><p>Azure Container Apps, multi-agent support, SIEM export</p></div>
+    <div class="card"><h3>Enterprise</h3><p>Entra ID auth, per-tenant policies, compliance reports</p></div>
+  </div>
+</div>
+
+<!-- Slide 10 -->
+<div class="slide">
+  <h2>Team & Links</h2>
+  <div class="team">
+    <div class="member"><strong>Ravi</strong><br/>Lead Developer<br/>Architecture, SK, Azure</div>
+    <div class="member"><strong>—</strong><br/>Add teammates<br/>before submit</div>
+  </div>
+  <ul style="margin-top:2rem;">
+    <li>GitHub: github.com/ravirps/aegis</li>
+    <li>Live Demo: &lt;your-app&gt;.streamlit.app</li>
+    <li>Video: &lt;YouTube unlisted link&gt;</li>
+  </ul>
+  <p style="margin-top:2rem; font-size:1.5rem; color:#3dd6c3; font-weight:700;">Thank you!</p>
+</div>
+
+</body>
+</html>

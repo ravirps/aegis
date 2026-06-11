@@ -2,7 +2,7 @@
 from app.kernel import create_kernel
 
 async def main():
-    kernel = create_kernel()
+    kernel = create_kernel(verbose=True)
     
     # Simple test prompt
     result = await kernel.invoke_prompt(
